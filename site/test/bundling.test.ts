@@ -10,8 +10,13 @@ import pkg from "../package.json";
 // imported after the page component in each entry for the site skin to win —
 // swap the order and the back link silently reverts to the package's pill.
 const ENTRIES: [string, string, string, string][] = [
-  ["landing", landingSource, "./pages/Landing.tsx", "./styles/index.css"],
-  ["changelog", changelogSource, "./pages/Changelog.tsx", "./styles/changelog.css"],
+  ["landing", landingSource, "./pages/landing/Landing.tsx", "./pages/landing/landing.css"],
+  [
+    "changelog",
+    changelogSource,
+    "./pages/changelog/Changelog.tsx",
+    "./pages/changelog/changelog.css",
+  ],
 ];
 
 for (const [name, source, pageImport, lastCss] of ENTRIES) {

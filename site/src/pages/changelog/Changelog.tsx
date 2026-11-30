@@ -1,12 +1,12 @@
 // eBay Σummer. Copyright (C) 2026 lelCodes. Licensed under GPL-3.0-or-later; see LICENSE.md.
 
 import { BackLink } from "@lelcodes/ui";
-import BrandStripe from "../components/BrandStripe.tsx";
-import Inline from "../components/Inline.tsx";
-import { listReleases, groupLabel, releaseUrl } from "../lib/releases.ts";
-import { LICENSE_URL } from "../lib/site.ts";
-import { RepoLink } from "../components/RepoLink.tsx";
-import releasesData from "../data/releases.json";
+import BrandStripe from "../../components/BrandStripe.tsx";
+import Inline from "../../components/Inline.tsx";
+import { listReleases, groupLabel, releaseUrl } from "../../lib/releases.ts";
+import { LICENSE_URL } from "../../lib/site.ts";
+import { RepoLink } from "../../components/RepoLink.tsx";
+import releasesData from "../../data/releases.json";
 
 export default function Changelog() {
   const releases = listReleases(releasesData);

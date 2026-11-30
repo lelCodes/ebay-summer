@@ -12,7 +12,7 @@
 //   would make every site override require !important of its own.
 //
 //   @layer — unlayered declarations beat layered ones at ANY specificity, so
-//   wrapping the shared rules in a layer lets index.css override whichever ones
+//   wrapping the shared rules in a layer lets landing.css override whichever ones
 //   are hand-tuned (sizing, box-shadow, the __step:hover tint) without depending
 //   on injection order, which differs between Vite dev and the production build.
 //

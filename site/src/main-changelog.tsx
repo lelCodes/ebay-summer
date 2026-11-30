@@ -3,14 +3,14 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "@lelcodes/ui/theme.css";
-import Changelog from "./pages/Changelog.tsx";
+import Changelog from "./pages/changelog/Changelog.tsx";
 import { validateReleases } from "./lib/releases.ts";
 import releasesData from "./data/releases.json";
 // Site stylesheets come LAST, after the page component import that transitively
 // pulls in @lelcodes/ui's .pill primitive, so the site's own 999px purple .pill
 // skin wins on source order (see main-landing.tsx).
 import "./styles/base.css";
-import "./styles/changelog.css";
+import "./pages/changelog/changelog.css";
 
 // Fail loudly at bootstrap if the bundled releases data is malformed, rather than
 // rendering a broken/half-empty page. The build embeds releases.json, so a bad

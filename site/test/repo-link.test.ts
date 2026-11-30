@@ -2,8 +2,8 @@
 import { cleanup, render } from "@testing-library/react";
 import { createElement } from "react";
 import { afterEach, expect, test } from "vitest";
-import Changelog from "../src/pages/Changelog.tsx";
-import Landing from "../src/pages/Landing.tsx";
+import Changelog from "../src/pages/changelog/Changelog.tsx";
+import Landing from "../src/pages/landing/Landing.tsx";
 import { REPO_LINK_LABEL } from "../src/components/RepoLink.tsx";
 
 afterEach(cleanup);

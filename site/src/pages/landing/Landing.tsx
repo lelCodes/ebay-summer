@@ -2,12 +2,12 @@
 
 import type { ReactNode } from "react";
 import { BackLink } from "@lelcodes/ui";
-import BrandStripe from "../components/BrandStripe.tsx";
-import DemoWidgets from "../components/DemoWidgets.tsx";
-import { latestRelease } from "../lib/releases.ts";
-import { REPO_URL, LICENSE_URL, CHROME_STORE_URL } from "../lib/site.ts";
-import { RepoLink } from "../components/RepoLink.tsx";
-import releasesData from "../data/releases.json";
+import BrandStripe from "../../components/BrandStripe.tsx";
+import DemoWidgets from "../../components/DemoWidgets.tsx";
+import { latestRelease } from "../../lib/releases.ts";
+import { REPO_URL, LICENSE_URL, CHROME_STORE_URL } from "../../lib/site.ts";
+import { RepoLink } from "../../components/RepoLink.tsx";
+import releasesData from "../../data/releases.json";
 
 interface Feature {
   icon: string;

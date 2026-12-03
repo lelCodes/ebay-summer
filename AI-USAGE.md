@@ -4,9 +4,9 @@
 
 | Measure | Lines added |
 |---|---|
-| **By Claude** | 1,564 |
+| **By Claude** | 1,565 |
 | **By the author** | 2 |
-| **Total since baseline** | 1,566 |
+| **Total since baseline** | 1,567 |
 
 Baseline commit `3b0102a` (2026-10-05). Regenerate with `node scripts/ai-attribution.mjs`.
 
@@ -19,7 +19,7 @@ Baseline commit `3b0102a` (2026-10-05). Regenerate with `node scripts/ai-attribu
 | `unlabeled` | 4 | 274 | 2 |
 | `chore` | 2 | 82 | 0 |
 | `release` | 1 | 68 | 0 |
-| `docs` | 1 | 18 | 0 |
+| `docs` | 2 | 19 | 0 |
 
 ## Measurement Scope
 
@@ -46,4 +46,4 @@ Baseline commit `3b0102a` (2026-10-05). Regenerate with `node scripts/ai-attribu
 - `site/coverage/**`
 - `site/test-results/**`
 
-_Generated 2026-11-30 03:27:41Z.
+_Generated 2026-12-03 21:42:11Z.

@@ -1,12 +1,12 @@
 # AI Usage
 
-**99.9% AI, 0.1% human**, by lines added since the baseline commit.
+**98.4% AI, 1.6% human**, by lines added since the baseline commit.
 
 | Measure | Lines added |
 |---|---|
 | **By Claude** | 1,565 |
-| **By the author** | 2 |
-| **Total since baseline** | 1,567 |
+| **By the author** | 26 |
+| **Total since baseline** | 1,591 |
 
 Baseline commit `3b0102a` (2026-10-05). Regenerate with `node scripts/ai-attribution.mjs`.
 
@@ -46,4 +46,4 @@ Baseline commit `3b0102a` (2026-10-05). Regenerate with `node scripts/ai-attribu
 - `site/coverage/**`
 - `site/test-results/**`
 
-_Generated 2026-12-03 21:42:11Z.
+_Generated 2026-12-03 22:39:53Z.

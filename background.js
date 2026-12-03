@@ -92,3 +92,11 @@ chrome.notifications.onClicked.addListener((id) => {
   }
   chrome.notifications.clear(id);
 });
+
+// Chrome QoL's Reload Unpacked asks unpacked extensions to restart themselves. Without an answer it
+// switches the extension off and on, which makes Chrome load every unloaded tab again.
+chrome.runtime.onMessageExternal.addListener((msg, sender, sendResponse) => {
+  if (msg?.type !== "chrome-qol:reload-self" || !sender?.id) return;
+  sendResponse({ ok: true });
+  setTimeout(() => chrome.runtime.reload(), 100);
+});

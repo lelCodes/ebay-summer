@@ -17,8 +17,9 @@ const BUNDLED_ICON = EXT_ORIGIN + "icons/icon128.png";
 // addListener calls land on this stub. `existing` seeds notifications.getAll.
 // The reload is what captures the handlers — addListener only fires at load.
 function loadWorker(existing = {}, lastError = null) {
-  const calls = { created: [], cleared: [], windows: [], tabs: [], warned: [] };
+  const calls = { created: [], cleared: [], windows: [], tabs: [], warned: [], reloads: 0 };
   let onMessage = null;
+  let onExternal = null;
   let onClicked = null;
 
   // A window and a tab fail independently — the window can be gone while the tab
@@ -29,6 +30,8 @@ function loadWorker(existing = {}, lastError = null) {
   const runtime = {
     getURL: (path) => EXT_ORIGIN + path,
     onMessage: { addListener: (fn) => (onMessage = fn) },
+    onMessageExternal: { addListener: (fn) => (onExternal = fn) },
+    reload: () => calls.reloads++,
   };
 
   // Chrome exposes runtime.lastError ONLY for the duration of the callback and
@@ -83,6 +86,7 @@ function loadWorker(existing = {}, lastError = null) {
     calls,
     send: enter((msg, sender) => onMessage(msg, sender)),
     click: enter((id) => onClicked(id)),
+    external: enter((msg, sender, reply) => onExternal(msg, sender, reply)),
   };
 }
 
@@ -280,4 +284,15 @@ test("a malformed ebay id clears the badge without bogus focus calls", () => {
   assert.deepEqual(w.calls.windows, []);
   assert.deepEqual(w.calls.tabs, []);
   assert.deepEqual(w.calls.cleared, ["ebay|notanumber|alsonot|1234"]);
+});
+
+test("a Chrome QoL reload request restarts the extension in place", async () => {
+  const w = loadWorker();
+  const replies = [];
+  w.external({ type: "other" }, { id: "x" }, (r) => replies.push(r));
+  w.external({ type: "chrome-qol:reload-self" }, {}, (r) => replies.push(r));
+  w.external({ type: "chrome-qol:reload-self" }, { id: "qol" }, (r) => replies.push(r));
+  assert.deepEqual(replies, [{ ok: true }]);
+  await new Promise((resolve) => setTimeout(resolve, 150));
+  assert.equal(w.calls.reloads, 1);
 });

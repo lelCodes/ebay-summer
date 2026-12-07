@@ -186,12 +186,30 @@
   });
   resetBtn.addEventListener("blur", disarmReset);
 
-  // Reload every open eBay tab. tabs.reload needs no permission, and the URL
-  // filter works with the eBay host access the content-script match already
-  // grants — so no extra manifest permission is required.
+  // Reload every loaded eBay tab that eBay Summer works on. tabs.reload needs no
+  // permission, and the URL filter works with the eBay host access the
+  // content-script match already grants — so no extra manifest permission is
+  // required. The patterns mirror early.js's foucPageKind: every page kind except
+  // "other", so pages eBay Summer leaves alone are not reloaded. Unloaded tabs are
+  // skipped: reloading one loads it, so a window of unloaded eBay tabs would all
+  // load at once, and they get the current content script whenever they open.
+  const APPLICABLE_EBAY = [
+    "*://www.ebay.com/",
+    "*://www.ebay.com/itm/*",
+    "*://www.ebay.com/sch/*",
+    "*://www.ebay.com/*watchlist*",
+    "*://www.ebay.com/*bidsoffers*",
+    "*://www.ebay.com/*myebay/summary*",
+    "*://www.ebay.com/*myebay/rvi*",
+    "*://www.ebay.com/*/myebay/saved",
+    "*://www.ebay.com/*/myebay/saved/*",
+    "*://www.ebay.com/*/myebay/saved?*",
+  ];
+  const LOADED_EBAY = { url: APPLICABLE_EBAY, discarded: false };
+  globalThis.ES.APPLICABLE_EBAY = APPLICABLE_EBAY;
   const reloadBtn = document.getElementById("reload-ebay");
   reloadBtn.addEventListener("click", function () {
-    chrome.tabs.query({ url: "*://*.ebay.com/*" }, function (tabs) {
+    chrome.tabs.query(LOADED_EBAY, function (tabs) {
       tabs.forEach((t) => chrome.tabs.reload(t.id));
       const n = tabs.length;
       // Report the result IN the button and disable it — reopening the popup
@@ -206,7 +224,7 @@
   // Show the open-eBay-tab count in the button label on open, so the user knows
   // how many tabs the click will reload before pressing it.
   function updateReloadCount() {
-    chrome.tabs.query({ url: "*://*.ebay.com/*" }, function (tabs) {
+    chrome.tabs.query(LOADED_EBAY, function (tabs) {
       const n = tabs.length;
       reloadBtn.textContent = n
         ? `↻ Reload ${n} eBay tab${n === 1 ? "" : "s"}`

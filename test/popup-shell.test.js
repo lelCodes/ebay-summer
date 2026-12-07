@@ -31,8 +31,10 @@ function skeleton(doc) {
 // A chrome stub recording what the popup writes, so save() can be observed.
 function fakeChrome(stored) {
   const writes = [];
+  const reloaded = [];
   return {
     writes,
+    reloaded,
     api: {
       storage: {
         sync: {
@@ -46,10 +48,13 @@ function fakeChrome(stored) {
         },
       },
       tabs: {
-        query(_q, cb) {
-          cb([{ id: 1 }, { id: 2 }]);
+        query(q, cb) {
+          const all = [{ id: 1 }, { id: 2 }, { id: 3, discarded: true }];
+          cb(all.filter((t) => q.discarded === undefined || !!t.discarded === q.discarded));
         },
-        reload() {},
+        reload(id) {
+          reloaded.push(id);
+        },
       },
       runtime: {
         getManifest: () => ({ version: "1.1.0" }),
@@ -164,4 +169,23 @@ test("omitting a feature's modules leaves a working popup with no trace of it", 
   assert.equal(doc.getElementById("notify-preview"), null, "absent feature left a button behind");
   // And the shell still finished: the footer only gets stamped at the very end.
   assert.equal(doc.getElementById("version").textContent, "v1.1.0");
+});
+
+test("Reload eBay tabs reloads and counts only loaded tabs, so unloaded ones stay unloaded", () => {
+  const { doc, chrome } = openPopup();
+  const btn = doc.getElementById("reload-ebay");
+  assert.equal(btn.textContent, "↻ Reload 2 eBay tabs");
+  btn.dispatch("click");
+  assert.deepEqual(chrome.reloaded, [1, 2]);
+  assert.equal(btn.textContent, "Reloaded 2 eBay tabs");
+});
+
+test("Reload eBay tabs covers exactly the page kinds eBay Summer works on", () => {
+  const { ES } = openPopup();
+  const { foucPageKind } = require("./load-es.js");
+  const kinds = ES.APPLICABLE_EBAY.map((p) => foucPageKind(p.replace("*://www.ebay.com", "").replace(/\*/g, "x").split("?")[0]));
+  assert.ok(!kinds.includes("other"), `a pattern covers a page eBay Summer leaves alone: ${kinds}`);
+  for (const kind of ["listing", "search", "watchlist", "bids", "summary", "rvi", "saved", "home"]) assert.ok(kinds.includes(kind), `no pattern for ${kind}`);
+  assert.equal(foucPageKind("/help/home"), "other");
+  assert.equal(foucPageKind("/mye/myebay/savedsearch"), "other");
 });
